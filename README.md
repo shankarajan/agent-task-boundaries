@@ -36,26 +36,9 @@ Ready to release
 
 ![Workflow from a request, through trusted context and task rules, to a tool call and a record](docs/architecture.svg)
 
-```mermaid
-flowchart TD
-    U[Signed-in user or schedule] -- user and mode --> R[Run for one task]
-    M[Model] -- asks for a tool call --> R
-    R --> S{Already stopped,<br/>too many steps or a loop?}
-    S -- Yes --> X[Stop the run]
-    S -- No --> T{Tool part of this task?}
-    T -- No --> B[Block]
-    T -- Yes --> D{This user's data,<br/>within limits?}
-    D -- No --> B
-    D -- Yes --> C{Does it change something?}
-    C -- No --> G[Run the tool]
-    C -- Yes, person present --> A{Approved this exact call?}
-    C -- Yes, working alone --> P{Policy allows it unattended?}
-    A -- Yes --> G
-    P -- Yes --> G
-    A -- No --> B
-    P -- No --> B
-    B -- Too many --> X
-```
+Open and edit in draw.io: [architecture](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fagent-task-boundaries%2Fmain%2Fdocs%2Farchitecture.drawio) · [workflow](https://app.diagrams.net/#Uhttps%3A%2F%2Fraw.githubusercontent.com%2Fshankarajan%2Fagent-task-boundaries%2Fmain%2Fdocs%2Fworkflow.drawio)
+
+![How each tool call is decided, as a flowchart](docs/workflow.svg)
 
 The model sits on one side. The user's identity comes in from the other, and the two never mix.
 
@@ -160,7 +143,7 @@ agent-task-boundaries/
 │   └── __main__.py     the command line
 ├── examples/           a policy and eight scenarios
 ├── tests/test_boundaries.py
-├── docs/architecture.svg
+├── docs/               diagrams, as images and editable draw.io files
 └── LICENSE
 ```
 
@@ -184,4 +167,4 @@ Issues and pull requests are welcome. Please leave out real prompts, credentials
 
 ## License and trademarks
 
-[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Product names are trademarks of their owners.
+[MIT](LICENSE). This is an independent project, not affiliated with or endorsed by any vendor named here. Diagrams were made with draw.io. Product names and icons belong to their owners.
