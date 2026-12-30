@@ -1,0 +1,37 @@
+{
+  "tasks": {
+    "summarize-document": {
+      "modes": ["interactive"],
+      "max_steps": 5, "max_repeats": 2, "max_refused": 3,
+      "tools": {
+        "read_file": {"args": {"path": {"starts_with": "files/{user}/"}}}
+      }
+    },
+    "draft-reply": {
+      "modes": ["interactive"],
+      "max_steps": 8, "max_repeats": 2, "max_refused": 3,
+      "tools": {
+        "read_mail": {"args": {"path": {"starts_with": "mail/{user}/"}}},
+        "send_mail": {
+          "args": {"path": {"starts_with": "mail/{user}/"}, "body": {"max_length": 5000}},
+          "changes": true, "max_changes": 1
+        }
+      }
+    },
+    "process-invoices": {
+      "modes": ["autonomous"],
+      "max_steps": 50, "max_repeats": 2, "max_refused": 2,
+      "tools": {
+        "read_invoice": {"args": {"path": {"starts_with": "invoices/{user}/"}}},
+        "mark_ready": {
+          "args": {"path": {"starts_with": "invoices/{user}/"}, "amount": {"max": 500}},
+          "changes": true, "max_changes": 20, "unattended": true
+        },
+        "pay_invoice": {
+          "args": {"path": {"starts_with": "invoices/{user}/"}, "amount": {"max": 500}},
+          "changes": true, "max_changes": 1
+        }
+      }
+    }
+  }
+}
